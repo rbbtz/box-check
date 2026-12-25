@@ -1,0 +1,70 @@
+{
+ "labels": 101,
+ "photos": 909,
+ "missed": 0,
+ "rows": [
+  {
+   "name": "Good light, square barcode",
+   "pull": 101,
+   "check": 0,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Good light, striped barcode",
+   "pull": 101,
+   "check": 0,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Good light, no barcode",
+   "pull": 91,
+   "check": 10,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Poor light, square barcode",
+   "pull": 101,
+   "check": 0,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Poor light, striped barcode",
+   "pull": 50,
+   "check": 45,
+   "blind": 6,
+   "missed": 0
+  },
+  {
+   "name": "Poor light, no barcode",
+   "pull": 87,
+   "check": 14,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Bad light, square barcode",
+   "pull": 101,
+   "check": 0,
+   "blind": 0,
+   "missed": 0
+  },
+  {
+   "name": "Bad light, striped barcode",
+   "pull": 46,
+   "check": 48,
+   "blind": 7,
+   "missed": 0
+  },
+  {
+   "name": "Bad light, no barcode",
+   "pull": 59,
+   "check": 38,
+   "blind": 4,
+   "missed": 0
+  }
+ ]
+}

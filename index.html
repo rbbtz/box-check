@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Check</title>
+<meta name="description" content="Take a photo of a medical box. It reads the barcode or the print and checks the lot against FDA recalls.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/box-check/">
+<meta property="og:type" content="website"><meta property="og:title" content="Box Check"><meta property="og:description" content="Take a photo of a medical box. It reads the barcode or the print and checks the lot against FDA recalls."><meta property="og:url" content="https://rbbtz.github.io/box-check/"><meta property="og:image" content="https://rbbtz.github.io/box-check/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23253122'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage" id="stage">
+<header class="bar"><p>Box Check</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><div class="ask"><h1 id="headline" aria-live="polite">Is the box in your hand recalled?</h1><p class="lede" id="lede">Take a photo of the label. It reads the barcode, or the print if the barcode is damaged, and checks the lot against FDA recalls.</p>
+<div class="row"><label class="btn full snap" for="camera">Take a photo</label><input class="sr" type="file" id="camera" accept="image/*" capture="environment"><label class="btn" for="pick">Choose one</label><input class="sr" type="file" id="pick" accept="image/*"></div>
+<p class="tiny">The photo stays on this device. No box handy? <button class="link" type="button" id="type">Type the numbers in</button></p></div>
+<figure class="shot"><div class="frame"><img id="photo" alt="" width="1700" height="1250"><svg id="marks" aria-hidden="true"></svg><p id="busy" class="busy" role="status" hidden></p></div>
+<figcaption><span id="samplehead">Or try one of these</span><div class="samples" id="samples" role="group" aria-labelledby="samplehead"></div></figcaption></figure></section>
+</div>
+<section class="panel read" id="read" hidden><div><h2>What it read</h2><p id="how"></p></div><form id="form"><div class="grid"><div><label for="gtin">Product number (GTIN)<span class="src" id="gtin_src"></span></label><input class="field" id="gtin" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div><label for="lot">Lot<span class="src" id="lot_src"></span></label><input class="field" id="lot" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div><label for="catalog">REF or catalog number<span class="src" id="catalog_src"></span></label><input class="field" id="catalog" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div><label for="maker">Maker<span class="src" id="maker_src"></span></label><input class="field" id="maker" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div><p class="row"><button class="btn full">Check again</button><span class="note">Fix anything it got wrong, or type a box in by hand.</span></p></form></section>
+<section class="panel found" id="found" aria-live="polite" hidden></section>
+<section class="panel test"><div><h2 id="testhead"></h2><p id="testsay"></p></div><div class="scroll" tabindex="0" role="region" aria-labelledby="testhead"><table id="table"></table></div></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>It looks for a barcode first, because a barcode carries its own error check.</li><li>If there is none, it straightens the photo, evens out the light and reads the words.</li><li>A lot read from print can never clear a box. It takes a barcode or your own typing.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>That a box is safe. It holds recalls from 2026 that were still open on December 23. Older ones are not here.</li><li>Much about a crumpled or shiny box. I tested it on drawn labels photographed by a program, not on real boxes.</li><li>What to do for a patient. This is a study, not a medical device. Follow the recall notice.</li></ul></div><div><h2 class="mid">What it is built on</h2><ul><li>Recalls from <a href="https://open.fda.gov/apis/device/enforcement/">openFDA</a>.</li><li>Barcodes by <a href="https://github.com/Sec-ant/zxing-wasm">zxing-wasm</a> and print by <a href="https://github.com/naptha/tesseract.js">Tesseract</a>, both running in this page.</li><li>The matching rules come from my <a href="https://rbbtz.github.io/recall-match/">Recall Match</a>.</li></ul></div></section>
+<script src="data/recalls-1.js"></script><script src="data/recalls-2.js"></script><script src="vendor/zxing.js"></script>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/box-check">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
